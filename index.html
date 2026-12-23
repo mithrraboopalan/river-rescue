@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The River — Introduction &amp; Objective</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="river-canvas" aria-hidden="true"></canvas>
+
+  <main class="container">
+    <header class="hero">
+      <p class="eyebrow">A Journey of Flow &amp; Survival</p>
+      <h1 class="title">The River</h1>
+      <p class="subtitle">
+        Every drop carries a story. Navigate ancient currents, outsmart shifting rapids,
+        and guide your vessel to the open sea before the tide turns against you.
+      </p>
+      <div class="cta-group">
+        <button id="start-btn" class="btn btn-primary" type="button">Begin Journey</button>
+        <button id="toggle-sound-btn" class="btn btn-secondary" type="button" aria-pressed="false">
+          Ambient Flow: Off
+        </button>
+      </div>
+    </header>
+
+    <section class="card-grid" aria-label="Game Overview">
+      <article class="card">
+        <h2>About The River</h2>
+        <p>
+          <strong>The River</strong> winds through misty valleys, sunken ruins, and treacherous canyons.
+          Its waters are never the same twice—calm shallows can surge into roaring rapids in an instant,
+          demanding sharp instincts and steady hands.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Game Objective</h2>
+        <p>
+          Steer your boat downstream from the <strong>Mountain Source</strong> to the
+          <strong>Great Delta</strong> while keeping your hull intact and gathering
+          <strong>River Relics</strong> along the way.
+        </p>
+        <ul class="objective-list">
+          <li>
+            <span class="badge">1</span>
+            <span><strong>Survive the Currents:</strong> Dodge rocks, whirlpools, and falling debris.</span>
+          </li>
+          <li>
+            <span class="badge">2</span>
+            <span><strong>Collect Relics:</strong> Gather glowing lanterns and pearls to boost your score.</span>
+          </li>
+          <li>
+            <span class="badge">3</span>
+            <span><strong>Reach the Delta:</strong> Complete all 3 river zones before your vessel sinks.</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="controls-bar" aria-label="Quick Controls">
+      <div class="control-item"><kbd>A</kbd> / <kbd>←</kbd> Steer Left</div>
+      <div class="control-item"><kbd>D</kbd> / <kbd>→</kbd> Steer Right</div>
+      <div class="control-item"><kbd>W</kbd> / <kbd>↑</kbd> Surge Forward</div>
+      <div class="control-item"><kbd>Space</kbd> Brace for Rapids</div>
+    </section>
+
+    <footer class="footer">
+      <p>Ready to launch? Click <strong>Begin Journey</strong> to start your voyage.</p>
+    </footer>
+  </main>
+
+  <div id="launch-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <h2 id="modal-title">The Current Awaits</h2>
+      <p id="modal-message">
+        Your boat is moored at the Mountain Source. Stay alert for the first bend—the rapids begin ahead.
+      </p>
+      <div class="progress-track" aria-hidden="true">
+        <div id="launch-progress" class="progress-fill"></div>
+      </div>
+      <button id="close-modal-btn" class="btn btn-primary" type="button">Return to Intro</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
