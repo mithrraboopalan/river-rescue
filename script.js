@@ -134,6 +134,28 @@ toggleSoundBtn.addEventListener("click", () => {
   fastCurrent = nextState;
 });
 
+// Water source identifier
+const sourceDescriptions = {
+  spring:
+    "<strong>Mountain Spring:</strong> Clear underground water emerging from high rocky peaks to feed the river's starting current.",
+  glacier:
+    "<strong>Glacier Melt:</strong> Cold meltwater streaming down from snow-capped summits, creating swift seasonal rapids.",
+  lake:
+    "<strong>Highland Lake:</strong> A calm alpine basin collecting rainfall and runoff before spilling into the river channel.",
+};
+
+const sourceButtons = document.querySelectorAll(".source-btn");
+const sourceResult = document.getElementById("source-result");
+
+sourceButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    sourceButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const key = btn.dataset.source;
+    sourceResult.innerHTML = sourceDescriptions[key];
+  });
+});
+
 resizeCanvas();
 createStreamLines();
 requestAnimationFrame(animate);
